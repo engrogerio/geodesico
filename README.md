@@ -255,3 +255,7 @@ The [ESP32](#6-glossary-of-abbreviations "Espressif microcontroller family with 
 - Spend more on the **antenna and mounting** than on the [ESP32](#6-glossary-of-abbreviations "Espressif microcontroller family with WiFi and Bluetooth").
 - Check that the board's [UART](#6-glossary-of-abbreviations "Universal Asynchronous Receiver-Transmitter (serial connection)") pins and voltage levels (3.3 V) are compatible with your [ESP32](#6-glossary-of-abbreviations "Espressif microcontroller family with WiFi and Bluetooth") before wiring.
 - Confirm you can get corrections where you work ([RBMC](#6-glossary-of-abbreviations "Rede Brasileira de Monitoramento Contínuo") station distance, cellular signal) before choosing between live [RTK](#6-glossary-of-abbreviations "Real-Time Kinematic") and [PPK](#6-glossary-of-abbreviations "Post-Processed Kinematic").
+
+  ## Links
+  - https://rtklibexplorer.wordpress.com/2024/04/28/dual-frequency-rtk-for-less-than-60-with-the-quectel-lc29hea/
+  - 
