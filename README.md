@@ -256,6 +256,21 @@ The [ESP32](#6-glossary-of-abbreviations "Espressif microcontroller family with 
 - Check that the board's [UART](#6-glossary-of-abbreviations "Universal Asynchronous Receiver-Transmitter (serial connection)") pins and voltage levels (3.3 V) are compatible with your [ESP32](#6-glossary-of-abbreviations "Espressif microcontroller family with WiFi and Bluetooth") before wiring.
 - Confirm you can get corrections where you work ([RBMC](#6-glossary-of-abbreviations "Rede Brasileira de Monitoramento Contínuo") station distance, cellular signal) before choosing between live [RTK](#6-glossary-of-abbreviations "Real-Time Kinematic") and [PPK](#6-glossary-of-abbreviations "Post-Processed Kinematic").
 
-  ## Links
+## Links
   - https://rtklibexplorer.wordpress.com/2024/04/28/dual-frequency-rtk-for-less-than-60-with-the-quectel-lc29hea/
   - 
+## Como Configurar o SW Maps no Celular
+
+1. Ative o Roteador Wi-Fi no celular (com o nome e senha configurados no código) e ligue o ESP32.
+2. Pareie o Bluetooth: Nas configurações de Bluetooth do Android, procure por Rover_RTK_LC29HEA e faça o pareamento (não pede senha).
+3. Conecte no SW Maps:
+	• Abra o aplicativo SW Maps e crie um novo projeto.
+	• Toque no menu lateral (ou no ícone de antena) e selecione Bluetooth GNSS.
+	• Escolha Rover_RTK_LC29HEA na lista.
+	• Em Instrument Model, deixe selecionado Generic NMEA.
+	• Informe a Instrument Height (altura do bastão até o centro da antena, ex.: 2.00 m) e toque em Connect.
+4. Não ative o NTRIP dentro do SW Maps: Como o próprio ESP32 já está baixando as correções da RBMC-IP e injetando no LC29HEA, deixe a opção NTRIP Client do aplicativo desligada.
+5. Confira o Status RTK: Abra a tela GNSS Status no SW Maps. Assim que a convergência terminar, o status mudará de Single → RTK Float → RTK Fixed, liberando a gravação dos vértices do perímetro com precisão centimétrica.
+Para finalizar sua montagem de campo, me informe se precisa de ajuda com:
+• A alimentação portátil ideal (ex.: uso de power bank ou baterias 18650 sem causar queda de tensão no ESP32)
+• O passo a passo dentro do SW Maps para gravar o polígono do perímetro e exportar a área em KML/CSV
